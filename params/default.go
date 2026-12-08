@@ -57,6 +57,9 @@ func Default() DefaultParams {
 		Termination: Termination{
 			MaxTicks:     365,
 			OnExtinction: false,
+
+			WinterCritExtinction: false,
+			CritColonySizeWinter: 4000,
 		},
 		RandomSeed: RandomSeed{
 			Seed: 0,

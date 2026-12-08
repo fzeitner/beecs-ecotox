@@ -860,6 +860,7 @@ func (s *ForagingEtox) FeedOnHoneyStores(w *ecs.World, cons float64, number floa
 		if cons < s.storesEtox.EtoxHoneyEnergy[i] {
 			oralDose += cons * s.storesEtox.EtoxHoneyConcentration[i] / number
 			s.storesEtox.EtoxHoneyEnergy[i] -= cons
+			cons = 0
 			break
 		} else {
 			oralDose += s.storesEtox.EtoxHoneyEnergy[i] * s.storesEtox.EtoxHoneyConcentration[i] / number
@@ -867,5 +868,8 @@ func (s *ForagingEtox) FeedOnHoneyStores(w *ecs.World, cons float64, number floa
 			s.storesEtox.EtoxHoneyEnergy[i] = 0
 		}
 	}
+	// all etox honey compartments are empty: remember the unmet consumption, which was
+	// nevertheless withdrawn from the beecs honey store (see StoragesEtox.HoneyShortfall)
+	s.storesEtox.HoneyShortfall += cons
 	return
 }

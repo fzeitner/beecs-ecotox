@@ -11,10 +11,10 @@ This repository encompasses only the most essential parts of BEEHAVE_ecotox and 
 
 All the hard work to develop, parameterize and validate the original BEEHAVE model was done by Dr. Matthias Becher and co-workers.
 I was not involved in that development in any way, and just re-implement the model following its ODD Protocol and the NetLogo code.
-The ecotoxicological submodels were developed by Thomas G. Preuss, Benoit Goussen, Matthias Becher and their co-workers.
+The ecotoxicological submodels were developed by Thomas G. Preuss and co-workers.
 I only re-implemented these into the beecs model framework.
 
-Beecs-ecotox currently implements BEEHAVE's basic colony and foraging models. Only basic ecotoxicological model simulations are possible at the moment; the newer options, like simulating multiple different pesticide applications within one simulation run, from a later amendment to the NetLogo model (see https://github.com/ibacon-GmbH-Modelling/BEEHAVEecotox) are not yet added.
+beecs-ecotox currently implements BEEHAVE's basic colony and foraging models. Only basic ecotoxicological model simulations are possible at the moment; the newer options, like simulating multiple different pesticide applications within one simulation run, from a later amendment to the NetLogo model (see https://github.com/ibacon-GmbH-Modelling/BEEHAVEecotox) are not yet added.
 Colony dynamics, exposure, and dose-response mimic BEEHAVE_ecotox almost perfectly. See the [tests](https://github.com/fzeitner/beecs-ecotox/tree/main/_tests) for a comparison between both implementations.
 
 ## Usage

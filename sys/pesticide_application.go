@@ -113,6 +113,9 @@ func (s *PPPApplication) Update(w *ecs.World) {
 			}
 		}
 		// TODO: could still implement scriped patches here; not implemented only because they were not needed yet
+		// scripted patches could be used to implement scripted applications of PPP, e.g. patches from BeeMapp could be read in and PPP applications could be scripted onto those
+		// scripted patches can also be used to close holes in data, as interpolation is possible. Data format for scripted patches is always [][2]float64,
+		// where the first entry is time/x, the second entry is y. Data must be in ascending x order. Each variable needs to be read in seperately.
 	}
 
 	query := s.filter.Query()

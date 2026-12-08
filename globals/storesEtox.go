@@ -18,6 +18,13 @@ type StoragesEtox struct {
 	PPPpollenTotal float64 // total amount of PPP in pollen stores this timestep
 	PPPhoneyTotal  float64 // total amount of PPP in honey stores this timestep
 	PPPTotal       float64 // total amount of PPP in all stores this timestep
+
+	// HoneyShortfall is the honey energy [kJ] that was withdrawn from the beecs honey store
+	// during the current timestep but could not be taken from the etox honey compartments,
+	// because these were already empty (i.e. the colony ran out of honey). It is removed
+	// from the etox compartments at the end of the timestep (ShiftHoney), so that both
+	// honey stores stay in sync after a starvation period.
+	HoneyShortfall float64
 }
 
 // PPPFate tracks the total amount of PPP that flows into the respective PPP-sinks and was used to create
