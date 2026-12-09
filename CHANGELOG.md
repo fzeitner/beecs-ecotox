@@ -1,85 +1,48 @@
-## [[v0.6.0]](https://github.com/mlange-42/beecs/compare/v0.5.0...v0.6.0)
+# Changelog
+
+beecs-ecotox is a port of the ecotoxicological submodels of BEEHAVE_ecotox to [beecs](https://github.com/mlange-42/beecs).
+This changelog lists only the changes made in beecs-ecotox. Each release names the beecs version it is based on;
+for changes to beecs itself, see the [beecs changelog](https://github.com/mlange-42/beecs/blob/main/CHANGELOG.md).
+
+Version numbers follow beecs: a beecs-ecotox release has the same version as the beecs release it is based on.
+Fixes to beecs-ecotox between beecs releases increase the patch version.
+The Go module path is still `github.com/mlange-42/beecs`, so dependent modules use it through a `replace` directive, e.g.
+
+```
+replace github.com/mlange-42/beecs => github.com/fzeitner/beecs-ecotox v0.6.0
+```
+
+## [[v0.6.0]](https://github.com/mlange-42/beecs/compare/v0.6.0...fzeitner:beecs-ecotox:v0.6.0)
+
+Based on beecs [v0.6.0](https://github.com/mlange-42/beecs/releases/tag/v0.6.0).
+
+First release of beecs-ecotox: the port of the BEEHAVE_ecotox submodels for pesticide (PPP) exposure and effects, validated against the NetLogo model.
 
 ### Breaking changes
 
-- Renames misspelled parameter `EnergyContent.Scurose` to `Sucrose` (#85)
-- Upgrades to Ark v0.8.3 (ECS world is pointer instead of value) (#94)
+These also apply to the base beecs model (`model.Default`):
 
-### Other
-
-- Migrates from Arche to Ark as ECS package (#86)
-- Migrates to the new `math/rand/v2` package (#86)
-- Introduces shuffling of foragers to imitate BEEHAVE more closely (#88 by [fzeitner](https://github.com/fzeitner))
-- Re-ordering of systems to imitate BEEHAVE more closely (#90 by [fzeitner](https://github.com/fzeitner))
-- Further tweaks to imitate BEEHAVE more closely (#90 by [fzeitner](https://github.com/fzeitner))
-
-## [[v0.5.0]](https://github.com/mlange-42/beecs/compare/v0.4.1...v0.5.0)
+- The colony now dies when the honey stores are empty, as in BEEHAVE. This is done by `FixedTermination`
+- `FixedTermination` now removes all bees when the colony dies. With `Termination.OnExtinction` set, the run also terminates
+- `HoneyConsumption`: no honey is used for brood thermoregulation when there are no adult workers left
 
 ### Features
 
-- Make honey amount per worker considered decent a parameter (#82)
+- Adds model `model.DefaultEtox`, and `model.WithSystemsEtox` for custom systems, to run simulations equivalent to BEEHAVE_ecotox
+- Adds parameters `params.ParamsEtox` and `params.DefaultEtox()`, with `PPPApplication` (application, exposure and degradation, plus optional fixes to the NetLogo implementation) and `PPPToxicity` (oral and contact dose-response for foragers and larvae, nurse bee filter factors)
+- Adds systems:
+  - `InitEtox`: initializes the etox resources
+  - `PPPApplication`: PPP exposure at flower patches
+  - `ForagingEtox`: foraging with uptake of PPP into foragers and into the hive via contaminated nectar and pollen
+  - `MortalityCohortsEtox`, `MortalityForagersEtox`: ETOX mortality of cohorts and foragers
+  - `EtoxStorages`: in-hive exposure, the fate of PPP, and the honey store compartments, kept in sync with the beecs honey store
+- Adds forager components `comp.EtoxLoad` and `comp.PPPExpo`, patch components `comp.PatchPropertiesEtox` and `comp.ResourceEtox`, and globals for etox cohorts, stores and statistics (`InHiveEtox`, `LarvaeEtox`, `StoragesEtox`, `PPPFate`, `PopulationStatsEtox`)
+- Adds BEEHAVE's winter extinction criterion. At the end of each year, the colony dies if it has fewer adult workers than the critical colony size. This is set by the new parameters `Termination.WinterCritExtinction` (default `false`) and `Termination.CritColonySizeWinter` (default `4000`)
+- Adds observer `DebugEtox` for etox doses and stores
+- Adds the embedded foraging period file `foraging-period/rothamsted2009.txt`
+- Adds `ConsumptionStats.PollenDaily`, the daily pollen consumption
 
-### Bugfixes
+### Tests
 
-- Upgrade to Arche v0.14.0 to fix potential premature garbage collection of slices and pointers in components (#83)
-
-## [[v0.4.1]](https://github.com/mlange-42/beecs/compare/v0.4.0...v0.4.1)
-
-### Bugfixes
-
-- Fix for proper overwriting of default flower patches when reading from JSON (#81)
-
-## [[v0.4.0]](https://github.com/mlange-42/beecs/compare/v0.3.0...v0.4.0)
-
-### Breaking changes
-
-- Renames `DefaultParams.Energy` to `DefaultParams.EnergyContent`, for consistency (#80)
-
-## [[v0.3.0]](https://github.com/mlange-42/beecs/compare/v0.2.0...v0.3.0)
-
-### Breaking changes
-
-- `FromJSON` for default and custom parameters renamed to `FromJSONFile` (#77)
-
-### Features
-
-- Adds option to terminate on extinction of all bees (#75)
-- Adds observer `Extinction` to report the tick of colony extinction (#76)
-- Adds `FromJSON([]byte)` for default and custom parameters (#77)
-- Daily foraging period can be provided directly, in addition to via files (#78)
-
-### Documentation
-
-- Document package registry (#73)
-
-## [[v0.2.0]](https://github.com/mlange-42/beecs/compare/v0.1.0...v0.2.0)
-
-### Features
-
-- Implements seasonal and "scripted" patch dynamics (#49)
-- Adds support for weather/foraging period from files (#50)
-- Adds a model initializer for using custom systems (#53)
-- Foraging period files can contain multiple years of data (#60)
-- Patches have coordinates for visualization; calculated if not provided (#65)
-- Daily patch visits for pollen and nectar are counted, adds respective observers (#66)
-- Stats for foraging rounds are recorded, adds respective table observer (#67)
-- Move `CustomParams` from beecs-cli to the core module (#68)
-- Adds `util.TickToDate` to convert model ticks to dates without leap years (#70)
-
-### Bugfixes
-
-- Avoid drawing random parameters for experiments multiple times (#46)
-- Copy parameters when applying them to a model (#55)
-- Pre-calculate experiment parameter variations for reproducible randomization (#56)
-
-### Documentation
-
-- All exported types and functions are now documented (#64)
-
-### Other
-
-- Random seed is written to ECS resource for analysis (#43, #44, #45)
-
-## [[v0.1.0]](https://github.com/mlange-42/beecs/tree/v0.1.0)
-
-Initial release of beecs.
+- Adds the test folder `_tests/defaultEtox` with a comparison against BEEHAVE_ecotox. It includes the NetLogo model used for the comparison, the output of both models and the plots of the comparison
+- Adapts the Python scripts in `_tests/py` for the ecotox comparison
